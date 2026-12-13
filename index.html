@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FDIAPPS</title>
+<meta name="claude:search" content="Site de portfólio de dois jogos mobile para Android em teste fechado: Cat Jumps, um gato que pula de telhado em telhado pelo mundo, e Fall, um paraquedista que cai desviando de objetos. Tem abertura animada, mundos que trocam conforme a rolagem, uma loja onde o visitante veste o gato, faixas de texto rolando, prints em leque e uma barra para comparar câmeras. Visual cartoon colorido com raios de sol, no estilo de um estúdio indie.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1740;--paper:#fffaf0;--gold:#ffc83d;--gold2:#ff9f1c;--tape:#d9a066}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:600 17px/1.55 Nunito,system-ui,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+img,video,svg{display:block;max-width:100%}
+.d{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;letter-spacing:.5px;line-height:1}
+.out{-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--ink)}
+.w{max-width:1160px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:10px;border:3px solid var(--ink);border-radius:16px;padding:12px 20px;font:900 16px Nunito,sans-serif;color:var(--ink);background:#fff;box-shadow:0 5px 0 var(--ink);cursor:pointer;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 var(--ink)}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.rays{position:absolute;inset:-60%;z-index:-2;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:#1f1a5c;display:grid;place-items:center;overflow:hidden;transition:transform .7s cubic-bezier(.7,0,.3,1)}
+#intro.bye{transform:translateY(-100%)}
+#intro .arc{position:absolute;left:0;top:0;width:100%;height:100%}
+#intro .arc path{fill:none;stroke:#ffffff55;stroke-width:4;stroke-dasharray:2 18;stroke-linecap:round}
+#intro .jumper{position:absolute;left:0;top:0;width:90px;offset-anchor:center;offset-path:var(--p);offset-rotate:0deg;animation:jump 1.2s cubic-bezier(.4,0,.6,1) .15s both}
+#intro .jumper img{border-radius:24px;border:4px solid #fff}
+@keyframes jump{from{offset-distance:0%}to{offset-distance:100%}}
+#intro .brand{text-align:center;color:#fff;opacity:0;transform:scale(.6);animation:pop .5s cubic-bezier(.3,1.7,.5,1) 1.25s forwards}
+#intro .brand b{display:block;font-size:clamp(3rem,10vw,6rem)}
+#intro .brand small{font-weight:800;color:#cfcaff;letter-spacing:3px}
+@keyframes pop{to{opacity:1;transform:none}}
+#intro .skip{position:absolute;bottom:22px;right:22px;color:#cfcaff;background:none;border:0;font:800 14px Nunito;cursor:pointer}
+</style>
+<div id="intro" aria-hidden="true">
+<svg class="arc" id="arcSvg"><path id="arcPath"/></svg>
+<div class="jumper"><img src="img/cat-icon.webp" alt=""></div>
+<div class="brand"><b class="d out">FDIAPPS</b><small>JOGOS PARA ANDROID</small></div>
+<button class="skip">pular ›</button>
+</div>
+
+<style>
+.bar{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+.bar.s{background:rgba(27,23,64,.88);backdrop-filter:blur(10px);box-shadow:0 4px 20px #0003}
+.bar .w{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:26px;white-space:nowrap}
+.logo i{display:flex}.logo img{width:34px;height:34px;border-radius:10px;border:2px solid #fff;margin-left:-10px}.logo img:first-child{margin:0}
+.bar nav{display:flex;gap:4px}
+.bar nav a{color:#fff;text-decoration:none;font-weight:800;white-space:nowrap;padding:8px 12px;border-radius:12px;transition:background .2s}
+.bar nav a:hover{background:#ffffff22}
+@media(max-width:600px){.bar nav a.h{display:none}.logo{font-size:20px}.logo i{display:none}.bar nav a{padding:8px 8px;font-size:15px}}
+</style>
+<header class="bar" id="bar"><div class="w">
+<a class="logo d" href="#inicio"><i><img src="img/cat-icon.webp" alt=""><img src="img/fall-icon.webp" alt=""></i>FDIAPPS</a>
+<nav><a href="#cat">Cat Jumps</a><a class="h" href="#loja">Loja</a><a href="#fall">Fall</a></nav>
+</div></header>
+
+<style>
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;color:#fff;background:#4b3fc4;isolation:isolate;padding:110px 0 70px}
+.hero .rays{background:repeating-conic-gradient(#5a4fd6 0 9deg,#4b3fc4 9deg 18deg)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 45%,transparent 30%,#2a2178cc 100%)}
+.spark{position:absolute;color:#fff;opacity:.9;animation:tw 2.6s ease-in-out infinite}
+@keyframes tw{50%{transform:scale(.4);opacity:.3}}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(3rem,8.5vw,6.4rem);margin:0 0 18px}
+.hero h1 span{display:block;background:linear-gradient(#fff 15%,var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:1.2rem;max-width:30ch;margin:0 0 28px;color:#e6e3ff}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px}
+.icons{position:relative;height:440px}
+.ic{position:absolute;width:min(220px,44vw);cursor:pointer;transition:transform .25s;filter:drop-shadow(0 14px 0 #1b174066)}
+.ic img{border-radius:28%;border:6px solid #fff}
+.ic.a{left:4%;top:4%;--r:-8deg;transform:rotate(var(--r));animation:fl 4s ease-in-out infinite}
+.ic.b{right:2%;bottom:6%;--r:7deg;transform:rotate(var(--r));animation:fl 4s ease-in-out -2s infinite}
+@keyframes fl{50%{translate:0 -16px}}
+.bub{position:absolute;left:50%;top:-18px;translate:-50% -100%;white-space:nowrap;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:18px;padding:8px 16px;font-size:24px;opacity:0;scale:.5;transition:opacity .2s,scale .25s cubic-bezier(.3,1.8,.5,1);pointer-events:none;z-index:3}
+.bub::after{content:"";position:absolute;left:30%;bottom:-14px;border:8px solid transparent;border-top-color:var(--ink)}
+.on>.bub{opacity:1;scale:1}
+.hint{position:absolute;left:50%;bottom:0;translate:-50%;font-size:.9rem;color:#d7d3ff;white-space:nowrap}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}.hero .cta{justify-content:center}.icons{height:330px}}
+</style>
+<section class="hero" id="inicio">
+<div class="rays"></div>
+<span class="spark" style="left:8%;top:22%">✦</span><span class="spark" style="left:46%;top:14%;animation-delay:-1s">✦</span><span class="spark" style="right:7%;top:30%;animation-delay:-.5s;font-size:28px">✦</span><span class="spark" style="left:14%;bottom:14%;animation-delay:-1.7s">✦</span><span class="spark" style="right:30%;bottom:10%;animation-delay:-2.1s;font-size:24px">✦</span>
+<div class="w">
+<div>
+<h1 class="d out">Jogos pequenos.<span>Diversão gigante!</span></h1>
+<p>Um gato que pula pelos telhados do mundo e um paraquedista que só sabe gritar. Feitos para Android.</p>
+<div class="cta"><a class="btn" href="#cat">🐾 Cat Jumps</a><a class="btn" href="#fall">🪂 Fall</a></div>
+</div>
+<div class="icons">
+<div class="ic a talk" role="button" tabindex="0" aria-label="Ícone do Cat Jumps"><span class="bub d">Miau!</span><img src="img/cat-icon.webp" alt="Ícone do Cat Jumps"></div>
+<div class="ic b talk" role="button" tabindex="0" aria-label="Ícone do Fall"><span class="bub d">Mããããe!!</span><img src="img/fall-icon.webp" alt="Ícone do Fall"></div>
+
+</div>
+</div>
+</section>
+
+<style>
+.mq{position:relative;z-index:5;overflow:hidden;background:var(--gold);border-block:4px solid var(--ink);padding:12px 0;rotate:-2deg;margin:-18px -20px;box-shadow:0 8px 0 #1b174033}
+.mq.alt{background:#fff;rotate:2deg}
+.mq div{display:flex;width:max-content;animation:mq 22s linear infinite}
+.mq.alt div{animation-direction:reverse}
+.mq span{font-size:clamp(1.6rem,4vw,2.6rem);padding-right:28px;white-space:nowrap;color:var(--ink)}
+.mq span em{font-style:normal;color:var(--gold2);padding:0 14px}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div><span class="d">MIAU <em>✦</em> PULE <em>✦</em> MIRE <em>✦</em> VIAJE <em>✦</em> CAIA <em>✦</em> DESVIE <em>✦</em> GRITE <em>✦</em></span><span class="d">MIAU <em>✦</em> PULE <em>✦</em> MIRE <em>✦</em> VIAJE <em>✦</em> CAIA <em>✦</em> DESVIE <em>✦</em> GRITE <em>✦</em></span></div></div>
+
+<style>
+.game{position:relative;padding:110px 0 100px;color:#fff;overflow:hidden;isolation:isolate}
+.game .rays{opacity:.5}
+#cat{background:#26236b}#cat .rays{background:repeating-conic-gradient(#2f2c80 0 9deg,#26236b 9deg 18deg)}
+#fall{background:#2f8fe8}#fall .rays{background:repeating-conic-gradient(#41a0f2 0 9deg,#2f8fe8 9deg 18deg)}
+.ghead{display:flex;align-items:center;gap:22px;margin-bottom:22px}
+.ghead img{width:96px;height:96px;border-radius:26px;border:4px solid #fff;box-shadow:0 8px 0 #0004}
+.ghead h2{font-size:clamp(2.8rem,7vw,4.8rem);margin:0}
+.badge{display:inline-block;margin-top:8px;background:var(--gold);color:var(--ink);border:3px solid var(--ink);border-radius:99px;padding:3px 14px;font-weight:900;font-size:.85rem}
+.lead{font-size:1.25rem;max-width:56ch;margin:0 0 26px;color:#ecebff}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 50px;padding:0;list-style:none}
+.chips li{background:#ffffff1f;border:2px solid #ffffff40;border-radius:14px;padding:8px 14px;font-weight:800;transition:background .2s,transform .2s}
+.chips li:hover{background:#ffffff33;transform:translateY(-3px)}
+.player{position:relative;margin:0 auto;max-width:960px;background:var(--paper);padding:14px;border-radius:12px;box-shadow:0 14px 0 #0003;rotate:-1deg;transition:rotate .3s}
+.player:hover{rotate:0deg}
+.player video{width:100%;border-radius:4px;background:#000;aspect-ratio:16/9;object-fit:cover}
+.tape{position:absolute;width:120px;height:30px;background:linear-gradient(var(--tape),#b97f45);border:2px solid #7a4e24;border-radius:4px;opacity:.95;z-index:2}
+.tape.l{left:-30px;top:6px;rotate:-38deg}.tape.r{right:-30px;top:6px;rotate:38deg}
+.play{position:absolute;inset:14px;display:grid;place-items:center;border:0;background:#0003;cursor:pointer;border-radius:4px;transition:background .2s}
+.play:hover{background:#0001}
+.play span{width:92px;height:92px;border-radius:50%;background:var(--gold);border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);display:grid;place-items:center;font-size:36px;padding-left:6px;transition:transform .2s;color:var(--ink)}
+.play:hover span{transform:scale(1.1)}
+.player.p .play{display:none}
+.cap{position:absolute;left:24px;bottom:-22px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:4px 14px;font-size:1.2rem;rotate:-3deg}
+@media(max-width:600px){.tape{width:80px;height:22px}.tape.l{left:-18px}.tape.r{right:-18px}}
+</style>
+<section class="game" id="cat">
+<div class="rays"></div>
+<div class="w">
+<div class="ghead"><img src="img/cat-icon.webp" alt="Ícone do Cat Jumps"><div><h2 class="d out">Cat Jumps</h2><span class="badge">Em breve na Google Play</span></div></div>
+<p class="lead">Mire, solte e pule de telhado em telhado com o seu gato. Fique de olho no vento, pegue peixes pelo caminho e viaje pelo mundo inteiro, sempre à noite e sob a lua.</p>
+<ul class="chips"><li>🎯 Mira de estilingue</li><li>💨 Vento a favor e contra</li><li>🌍 7 cidades pelo mundo</li><li>🐱 Gatos para colecionar</li><li>🎩 Loja de acessórios</li><li>🐟 Peixes como moeda</li></ul>
+<div class="player"><span class="tape l"></span><span class="tape r"></span>
+<video src="vid/cat-trailer.mp4" poster="img/cat-1.webp" playsinline controls preload="none"></video>
+<button class="play" aria-label="Ver trailer do Cat Jumps"><span>▶</span></button>
+<span class="cap d">Trailer</span></div>
+</div>
+</section>
+
+<style>
+@property --rot{syntax:"<angle>";inherits:true;initial-value:0deg}
+.worlds{position:relative;height:calc(100svh + 6 * 75svh)}
+.stick{position:sticky;top:0;height:100svh;overflow:hidden;color:#fff;background:var(--wc,#4b47c9);transition:background .6s;isolation:isolate}
+.stick .rays{background:repeating-conic-gradient(#ffffff14 0 9deg,transparent 9deg 18deg)}
+.wgrid{position:relative;height:100%;display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:30px;padding-top:60px}
+.wnum{font-weight:900;letter-spacing:3px;color:#ffffffcc}
+.wname{font-size:clamp(3rem,8vw,6.5rem);margin:8px 0 14px;min-height:1em}
+.wname span{display:inline-block;animation:rise .45s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes rise{from{transform:translateY(40px) rotate(6deg);opacity:0}}
+.wtxt{font-size:1.15rem;max-width:34ch;min-height:3.2em;margin:0}
+.wbar{display:flex;gap:6px;margin-top:22px}
+.wbar i{height:8px;flex:1;max-width:44px;border-radius:6px;background:#ffffff44;transition:background .3s}
+.wbar i.on{background:var(--gold)}
+.shots{position:relative;aspect-ratio:16/9;width:100%}
+.shots button{position:absolute;inset:0;border:0;padding:10px;background:var(--paper);border-radius:12px;box-shadow:0 14px 0 #0003;cursor:zoom-in;opacity:0;transform:translateY(60px) rotate(8deg) scale(.9);transition:opacity .5s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.shots button img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.shots button.on{opacity:1;transform:rotate(-2deg);z-index:2}
+.shots button.past{opacity:0;transform:translateY(-60px) rotate(-10deg) scale(.9)}
+.dial{position:absolute;left:50%;bottom:-330px;width:520px;height:520px;margin-left:-260px;border-radius:50%;border:4px dashed #ffffff55;transform:rotate(var(--rot));transition:--rot .7s cubic-bezier(.3,1.3,.5,1);z-index:-1}
+.dial b{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px;display:grid;place-items:center;font-size:32px;background:#ffffff22;border:3px solid #ffffff66;border-radius:50%;transform:rotate(var(--a)) translateY(-260px) rotate(calc(-1 * var(--a) - var(--rot)));transition:background .3s}
+.dial b.on{background:var(--gold);border-color:var(--ink)}
+.scrollhint{position:absolute;right:22px;bottom:18px;font-weight:800;color:#ffffffbb;font-size:.9rem}
+@media(max-width:820px){
+.wgrid{grid-template-columns:1fr;align-content:start;gap:18px;padding-top:90px;text-align:center}
+.wtxt{margin-inline:auto}.wbar{justify-content:center}
+.dial{width:420px;height:420px;margin-left:-210px;bottom:-300px}.dial b{transform:rotate(var(--a)) translateY(-210px) rotate(calc(-1 * var(--a) - var(--rot)));width:54px;height:54px;margin:-27px;font-size:26px}
+.scrollhint{display:none}}
+</style>
+<section class="worlds" id="mundos" aria-label="Mundos do Cat Jumps">
+<div class="stick" id="stick"><div class="rays"></div>
+<div class="dial" id="dial"></div>
+<div class="w wgrid">
+<div><div class="wnum" id="wnum">MUNDO 01 / 07</div><h2 class="wname d out" id="wname"></h2><p class="wtxt" id="wtxt"></p><div class="wbar" id="wbar"></div></div>
+<div class="shots" id="shots"></div>
+</div>
+<div class="scrollhint">role para viajar ↓</div>
+</div>
+</section>
+
+<div class="mq alt" aria-hidden="true"><div><span class="d">GORRO <em>✦</em> BOINA <em>✦</em> BONÉ <em>✦</em> CARTOLA <em>✦</em> COROA <em>✦</em> CHAPÉU DE PALHA <em>✦</em></span><span class="d">GORRO <em>✦</em> BOINA <em>✦</em> BONÉ <em>✦</em> CARTOLA <em>✦</em> COROA <em>✦</em> CHAPÉU DE PALHA <em>✦</em></span></div></div>
+
+<style>
+.shop{position:relative;background:#2c2878;color:#fff;padding:100px 0;overflow:hidden;isolation:isolate}
+.shop .rays{background:repeating-conic-gradient(#342f8a 0 9deg,#2c2878 9deg 18deg);opacity:.6}
+.shop h2{font-size:clamp(2.6rem,6.5vw,4.4rem);margin:0 0 10px}
+.shop .sub{color:#dcd8ff;margin:0 0 34px;font-size:1.15rem}
+.sgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:34px;align-items:center}
+.stage{position:relative;background:radial-gradient(circle at 50% 40%,#4d47b8,#1f1b5e);border:4px solid var(--ink);border-radius:28px;aspect-ratio:1;display:grid;place-items:center;box-shadow:0 10px 0 #0004;overflow:hidden}
+.stage .moon{position:absolute;right:12%;top:10%;width:22%;aspect-ratio:1;border-radius:50%;background:#f3f1ff;box-shadow:0 0 50px #f3f1ff88}
+.stage .roof{position:absolute;left:0;right:0;bottom:0;height:16%;background:#15123f;border-top:4px solid #8f88ff55}
+.catbox{position:relative;width:70%;z-index:2;cursor:pointer}
+.catbox svg{width:100%;overflow:visible}
+.catbox.hop svg{animation:hop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{40%{transform:translateY(-16%) scaleY(1.05)}70%{transform:translateY(2%) scaleY(.94)}}
+.catbox .bub{top:2%;left:66%;translate:0 -100%;font-size:22px}
+.opts h3{margin:0 0 10px;font-size:1.5rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.opt{display:flex;flex-direction:column;align-items:center;gap:4px;width:88px;padding:10px 4px 8px;border-radius:16px;border:3px solid #ffffff33;background:#ffffff12;color:#fff;font:800 13px Nunito;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.opt:hover{transform:translateY(-3px);background:#ffffff22}
+.opt[aria-pressed="true"]{border-color:var(--gold);background:#ffc83d26;box-shadow:0 4px 0 var(--gold)}
+.opt svg{width:46px;height:46px}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid var(--ink)}
+@media(max-width:820px){.sgrid{grid-template-columns:1fr}.stage{max-width:420px;margin:0 auto;width:100%}.opt{width:76px}}
+</style>
+<section class="shop" id="loja"><div class="rays"></div><div class="w">
+<h2 class="d out">Deixe seu gato estiloso!</h2>
+<p class="sub">Escolha o gato e os acessórios. Na loja do jogo você compra tudo com os peixes que pega pelo caminho.</p>
+<div class="sgrid">
+<div class="stage"><div class="moon"></div><div class="roof"></div>
+<div class="catbox talk" id="catbox" role="button" tabindex="0" aria-label="Seu gato"><span class="bub d" id="catsay">Tô chique?</span><svg id="catSvg" viewBox="0 0 200 230" aria-hidden="true"></svg></div>
+</div>
+<div class="opts">
+<h3 class="d">Gato</h3><div class="row" id="rowCat"></div>
+<h3 class="d">Cabeça</h3><div class="row" id="rowHat"></div>
+<h3 class="d">Pescoço</h3><div class="row" id="rowNeck"></div>
+</div>
+</div>
+</div></section>
+
+<div class="mq" aria-hidden="true"><div><span class="d">CAIA <em>✦</em> DESVIE <em>✦</em> GRITE <em>✦</em> MÃÃÃÃE!! <em>✦</em> CAIA <em>✦</em> DESVIE <em>✦</em> GRITE <em>✦</em> MÃÃÃÃE!! <em>✦</em></span><span class="d">CAIA <em>✦</em> DESVIE <em>✦</em> GRITE <em>✦</em> MÃÃÃÃE!! <em>✦</em> CAIA <em>✦</em> DESVIE <em>✦</em> GRITE <em>✦</em> MÃÃÃÃE!! <em>✦</em></span></div></div>
+
+<section class="game" id="fall">
+<div class="rays"></div>
+<div class="w">
+<div class="ghead"><img src="img/fall-icon.webp" alt="Ícone do Fall"><div><h2 class="d out">Fall</h2><span class="badge">Em breve na Google Play</span></div></div>
+<p class="lead">Caia, desvie e grite! Arraste o dedo para escapar de melancias, canecas e tudo que vem pelo caminho. Quanto mais fundo, mais rápido fica.</p>
+<ul class="chips"><li>👆 Arraste para desviar</li><li>🎥 Câmera de frente e de cima</li><li>📏 Recorde em metros</li><li>🦸 Macacões e personagens</li><li>👑 Acessórios de cabeça</li><li>🪙 Moedas para a loja</li></ul>
+<div class="player"><span class="tape l"></span><span class="tape r"></span>
+<video src="vid/fall-trailer.mp4" poster="img/fall-banner.webp" playsinline controls preload="none"></video>
+<button class="play" aria-label="Ver trailer do Fall"><span>▶</span></button>
+<span class="cap d">Gameplay</span></div>
+
+<style>
+.fduo{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:90px}
+.fduo h3{font-size:clamp(2rem,5vw,3.2rem);margin:0 0 10px}
+.fduo p{margin:0 0 24px;color:#eef6ff;font-size:1.1rem;max-width:36ch}
+.cmp{position:relative;width:min(340px,100%);aspect-ratio:9/16;border-radius:16px;overflow:hidden;border:8px solid var(--paper);box-shadow:0 12px 0 #0003;touch-action:pan-y;user-select:none;--x:50%;cursor:ew-resize}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cmp .top{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp .ln{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none}
+.cmp .kn{position:absolute;top:50%;left:var(--x);width:54px;height:54px;margin:-27px;border-radius:50%;background:var(--gold);border:4px solid var(--ink);display:grid;place-items:center;font-weight:900;color:var(--ink);pointer-events:none}
+.cmp .lb1,.cmp .lb2{position:absolute;bottom:12px;background:var(--ink);color:#fff;font:800 13px Nunito;padding:4px 10px;border-radius:99px;pointer-events:none}
+.cmp .lb1{left:10px}.cmp .lb2{right:10px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.fan{position:relative;height:440px}
+.fan button{position:absolute;left:50%;top:20px;width:210px;aspect-ratio:9/16;margin-left:-105px;border:0;padding:8px;background:var(--paper);border-radius:12px;box-shadow:0 10px 0 #0003;cursor:zoom-in;transform:translateX(calc(var(--tx) * var(--k,1))) rotate(var(--rt));transition:transform .35s cubic-bezier(.3,1.5,.5,1)}
+.fan button img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.fan button i{position:absolute;top:-14px;right:-10px;font:400 28px "Lilita One";color:var(--gold);-webkit-text-stroke:2px var(--ink);paint-order:stroke fill;font-style:normal}
+.fan:hover button,.fan.open button{transform:translateX(calc(var(--tx) * var(--k,1) * 1.6)) rotate(calc(var(--rt) * 1.4))}
+.fan button:hover,.fan button:focus-visible{transform:translateX(calc(var(--tx) * var(--k,1) * 1.6)) translateY(-24px) rotate(0) scale(1.05)!important;z-index:5}
+@media(max-width:820px){.fduo{grid-template-columns:1fr;text-align:center}.fduo p{margin-inline:auto}.cmp{margin:0 auto}.fan{height:340px;--k:.55}.fan button{width:150px;margin-left:-75px}}
+</style>
+<div class="fduo">
+<div><h3 class="d out">Duas câmeras!</h3><p>A cada queda o jogo troca o ponto de vista: de frente, vendo o que vem de baixo, ou de cima, com a cidade lá no fundo. Arraste a barra para comparar.</p></div>
+<div class="cmp" id="cmp"><img src="img/fall-2.webp" alt="Vista de cima"><img class="top" src="img/fall-1.webp" alt="Vista de frente"><span class="ln"></span><span class="kn">⇆</span><span class="lb1">De frente</span><span class="lb2">De cima</span><input type="range" min="0" max="100" value="50" aria-label="Comparar câmera de frente e de cima"></div>
+</div>
+<div class="fduo">
+<div class="fan" id="fan">
+<button style="--tx:-120px;--rt:-12deg"><img src="img/fall-1.webp" alt="Caia e desvie" loading="lazy"><i>01</i></button>
+<button style="--tx:0px;--rt:0deg"><img src="img/fall-3.webp" alt="Monte seu estilo na loja" loading="lazy"><i>02</i></button>
+<button style="--tx:120px;--rt:12deg"><img src="img/fall-2.webp" alt="Vista de cima" loading="lazy"><i>03</i></button>
+</div>
+<div><h3 class="d out">Monte seu estilo!</h3><p>Macacões, personagens e acessórios de cabeça para cair com classe. Toque numa carta para ver em tela cheia.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+.test{position:relative;background:var(--gold);padding:100px 0;text-align:center;overflow:hidden;isolation:isolate}
+.test .rays{background:repeating-conic-gradient(#ffd25e 0 9deg,var(--gold) 9deg 18deg);opacity:.8}
+.test h2{font-size:clamp(2.4rem,6vw,4rem);margin:0 0 14px;color:#fff}
+.test p{max-width:48ch;margin:0 auto 28px;font-size:1.15rem}
+.duo{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
+.duo img{width:40px;height:40px;border-radius:12px}
+footer{background:var(--ink);color:#bdb8e8;padding:34px 0;font-size:.95rem}
+footer .w{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:#fff}
+</style>
+<section class="test" id="teste"><div class="rays"></div><div class="w">
+<h2 class="d out">Os dois estão quase prontos!</h2>
+<p>Cat Jumps e Fall estão em teste fechado. Logo vão estar disponíveis para todo mundo na Google Play.</p>
+<div class="duo"><a class="btn" href="#cat"><img src="img/cat-icon.webp" alt="">Cat Jumps</a><a class="btn" href="#fall"><img src="img/fall-icon.webp" alt="">Fall</a></div>
+</div></section>
+<footer><div class="w"><span>© 2026 FDIAPPS · Feito com 🐾 e 🪂</span><span>Contato: <a href="mailto:fdiappscontato@gmail.com">fdiappscontato@gmail.com</a></span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+
+<style>
+.lbx{position:fixed;inset:0;z-index:60;background:#120f30ee;display:none;align-items:center;justify-content:center;padding:60px 70px}
+.lbx.on{display:flex}
+.lbx img{max-height:86vh;max-width:100%;border-radius:10px;border:8px solid var(--paper);animation:pop2 .25s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop2{from{scale:.85;opacity:0}}
+.lbx .btn{position:absolute;width:52px;height:52px;padding:0;justify-content:center;font-size:22px}
+.lbx .x{top:16px;right:16px}.lbx .l{left:12px;top:50%;translate:0 -50%}.lbx .r{right:12px;top:50%;translate:0 -50%}
+.lbx .c{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:#fff;font-weight:800}
+@media(max-width:600px){.lbx{padding:70px 10px}.lbx .l,.lbx .r{top:auto;bottom:12px;translate:0}}
+</style>
+<div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+<img alt=""><button class="btn x" aria-label="Fechar">✕</button><button class="btn l" aria-label="Anterior">←</button><button class="btn r" aria-label="Próxima">→</button><div class="c"></div>
+</div>
+
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- abertura ---------- */
+const intro=$('#intro');
+let introDone=false;
+const endIntro=()=>{if(introDone)return;introDone=true;intro.classList.add('bye');setTimeout(()=>intro.remove(),800)};
+let seen=false;try{seen=sessionStorage.getItem('intro')==='1';sessionStorage.setItem('intro','1')}catch(e){}
+if(reduce||seen){intro.remove();introDone=true}
+else{
+  const W=innerWidth,H=innerHeight,y0=H*.62,d=`M -60 ${y0} Q ${W*.5} ${H*.05} ${W*.5} ${H*.5-130}`;
+  $('#arcPath').setAttribute('d',`M 0 ${y0} Q ${W*.5} ${H*.05} ${W*.5} ${H*.5-115}`);
+  intro.querySelector('.jumper').style.setProperty('--p',`path("${d}")`);
+  intro.querySelector('.skip').onclick=endIntro;intro.addEventListener('click',endIntro);
+  setTimeout(endIntro,2600);
+}
+
+/* ---------- barra de topo ---------- */
+const bar=$('#bar');const onS=()=>bar.classList.toggle('s',scrollY>40);addEventListener('scroll',onS,{passive:true});onS();
+
+/* ---------- balões de fala ---------- */
+function say(el,text){if(text)el.querySelector('.bub').textContent=text;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1400)}
+$$('.ic').forEach(ic=>{
+  ic.addEventListener('click',()=>say(ic));
+  ic.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();say(ic)}});
+  ic.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=ic.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    ic.style.transform=`rotate(var(--r)) perspective(600px) rotateY(${x*24}deg) rotateX(${-y*24}deg) scale(1.06)`});
+  ic.addEventListener('pointerleave',()=>ic.style.transform='');
+});
+
+/* ---------- trailers ---------- */
+$$('.player').forEach(p=>{
+  const v=p.querySelector('video');
+  p.querySelector('.play').addEventListener('click',()=>{p.classList.add('p');v.play().catch(()=>{})});
+  v.addEventListener('play',()=>{p.classList.add('p');$$('video').forEach(o=>{if(o!==v)o.pause()})});
+});
+
+/* ---------- tela cheia ---------- */
+const lbx=$('#lbx'),lbi=lbx.querySelector('img'),lbc=lbx.querySelector('.c');let L=[],k=0;
+const show=()=>{lbi.style.animation='none';void lbi.offsetHeight;lbi.style.animation='';lbi.src=L[k].src;lbi.alt=L[k].alt;lbc.textContent=`${L[k].alt} · ${k+1}/${L.length}`};
+const openLb=(list,i)=>{L=list;k=i;show();lbx.classList.add('on');lbx.querySelector('.x').focus()};
+const closeLb=()=>lbx.classList.remove('on'),step=d=>{k=(k+d+L.length)%L.length;show()};
+lbx.querySelector('.x').onclick=closeLb;lbx.querySelector('.l').onclick=()=>step(-1);lbx.querySelector('.r').onclick=()=>step(1);
+lbx.addEventListener('click',e=>{if(e.target===lbx)closeLb()});
+addEventListener('keydown',e=>{if(!lbx.classList.contains('on'))return;if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+let sx=0;lbx.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+lbx.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)step(dx<0?1:-1)});
+
+/* ---------- mundos (rolagem) ---------- */
+const W=[
+ {n:'Cidade',e:'🏙️',c:'#4b47c9',t:'Onde tudo começa: prédios, lua cheia e o primeiro pulo.',img:'cat-1'},
+ {n:'Rio de Janeiro',e:'🏖️',c:'#24847f',t:'Varais, morros e plataformas suspensas. Por cima ou por baixo?',img:'cat-2'},
+ {n:'Las Vegas',e:'🎰',c:'#c23d68',t:'Letreiros de neon e um Sphynx correndo atrás de você.',img:'cat-3'},
+ {n:'Japão',e:'⛩️',c:'#a6509b',t:'Lanternas vermelhas, monte Fuji e pétalas no ar. Konnichiwa!',img:'cat-4'},
+ {n:'Egito',e:'🔺',c:'#d27a26',t:'Pirâmides no horizonte e prédios cor de areia. Que calor!',img:'cat-5'},
+ {n:'Paris',e:'🗼',c:'#7351c9',t:'Torre Eiffel, folhas de outono e pombos nos telhados. Oh là là!',img:'cat-6'},
+ {n:'Nova York',e:'🗽',c:'#3584cf',t:'Arranha-céus, Estátua da Liberdade e muitos pombos no caminho.',img:'cat-7'}];
+const stick=$('#stick'),dial=$('#dial'),shots=$('#shots'),wbar=$('#wbar'),wname=$('#wname'),wtxt=$('#wtxt'),wnum=$('#wnum'),sec=$('#mundos');
+const step360=360/W.length;
+W.forEach((w,i)=>{
+  const b=document.createElement('b');b.textContent=w.e;b.style.setProperty('--a',(i*step360)+'deg');dial.appendChild(b);
+  const s=document.createElement('button');s.innerHTML=`<img src="img/${w.img}.webp" alt="${w.n}" loading="lazy">`;shots.appendChild(s);
+  wbar.appendChild(document.createElement('i'));
+});
+const shotBtns=[...shots.children],shotImgs=shotBtns.map(b=>b.querySelector('img'));
+shotBtns.forEach((b,i)=>b.onclick=()=>openLb(shotImgs,i));
+let cur=-1;
+function setWorld(i){
+  if(i===cur)return;cur=i;const w=W[i];
+  stick.style.setProperty('--wc',w.c);
+  dial.style.setProperty('--rot',(-i*step360)+'deg');
+  [...dial.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+  shotBtns.forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('past',j<i)});
+  [...wbar.children].forEach((b,j)=>b.classList.toggle('on',j<=i));
+  wnum.textContent=`MUNDO ${String(i+1).padStart(2,'0')} / ${String(W.length).padStart(2,'0')}`;
+  wname.innerHTML=`<span>${w.n}</span>`;wtxt.textContent=w.t;
+}
+function onWorlds(){
+  const r=sec.getBoundingClientRect(),total=sec.offsetHeight-innerHeight;
+  const p=Math.min(1,Math.max(0,-r.top/total));
+  setWorld(Math.min(W.length-1,Math.floor(p*W.length)));
+}
+addEventListener('scroll',()=>requestAnimationFrame(onWorlds),{passive:true});addEventListener('resize',onWorlds);setWorld(0);onWorlds();
+
+/* ---------- loja do gato ---------- */
+const INK='#1b1740';
+const CATS={
+ preto:{n:'Preto',fur:'#16151d',ear:'#5a3b5e',eye:'#fff',belly:null,mark:''},
+ laranja:{n:'Laranja',fur:'#f09a3e',ear:'#f6c08a',eye:'#fff',belly:null,mark:`<path d="M84 52 q16 -8 32 0 M80 64 q20 -8 40 0 M88 74 q12 -5 24 0" stroke="#c2621c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M58 175 q8 6 0 14 M142 175 q-8 6 0 14" stroke="#c2621c" stroke-width="5" fill="none" stroke-linecap="round"/>`},
+ cinza:{n:'Cinza',fur:'#8b8e99',ear:'#c9a3ad',eye:'#fff',belly:'#e9e9ee',mark:`<path d="M86 54 q14 -7 28 0 M82 66 q18 -7 36 0" stroke="#5c5f6b" stroke-width="5" fill="none" stroke-linecap="round"/>`},
+ siames:{n:'Siamês',fur:'#f1e2c9',ear:'#5a3b2c',eye:'#fff',belly:null,mark:`<ellipse cx="100" cy="112" rx="34" ry="22" fill="#a88468" opacity=".55"/>`},
+ branco:{n:'Branco',fur:'#ffffff',ear:'#f4b8c4',eye:'#fff',belly:null,mark:''},
+ sphynx:{n:'Sphynx',fur:'#f2c2ae',ear:'#e99a92',eye:'#fff',belly:null,mark:`<path d="M84 56 q16 6 32 0 M86 66 q14 5 28 0 M60 160 q10 6 20 0" stroke="#c9897a" stroke-width="3" fill="none" stroke-linecap="round"/>`}};
+const HATS={
+ nada:{n:'Nada',svg:''},
+ gorro:{n:'Gorro',svg:`<path d="M58 56 Q100 -4 142 56 Z" fill="#e0353b" stroke="${INK}" stroke-width="4"/><rect x="52" y="50" width="96" height="16" rx="8" fill="#fff" stroke="${INK}" stroke-width="4"/><circle cx="100" cy="16" r="11" fill="#fff" stroke="${INK}" stroke-width="4"/>`},
+ boina:{n:'Boina',svg:`<ellipse cx="94" cy="50" rx="54" ry="20" fill="#22264f" stroke="${INK}" stroke-width="4" transform="rotate(-10 94 50)"/><rect x="92" y="24" width="6" height="10" rx="3" fill="#22264f" stroke="${INK}" stroke-width="3"/>`},
+ bone:{n:'Boné',svg:`<path d="M56 60 Q60 14 104 14 Q144 16 146 60 Z" fill="#2f6fdf" stroke="${INK}" stroke-width="4"/><path d="M118 58 Q160 50 178 62 Q160 72 118 68 Z" fill="#2f6fdf" stroke="${INK}" stroke-width="4"/><text x="100" y="48" text-anchor="middle" font-family="Lilita One" font-size="24" fill="#fff">CJ</text>`},
+ palha:{n:'Chapéu de palha',svg:`<path d="M24 66 L100 6 L176 66 Q100 80 24 66 Z" fill="#e8c36a" stroke="${INK}" stroke-width="4"/><path d="M60 52 Q100 60 140 52" stroke="#d2473f" stroke-width="7" fill="none"/>`},
+ cartola:{n:'Cartola',svg:`<rect x="66" y="-6" width="68" height="62" rx="6" fill="#121218" stroke="${INK}" stroke-width="4"/><rect x="66" y="34" width="68" height="12" fill="#e0353b"/><rect x="46" y="52" width="108" height="12" rx="6" fill="#121218" stroke="${INK}" stroke-width="4"/>`},
+ farao:{n:'Faraó',svg:`<path d="M52 64 Q56 18 100 16 Q144 18 148 64 L160 130 L136 130 L132 84 Q100 76 68 84 L64 130 L40 130 Z" fill="#f2c335" stroke="${INK}" stroke-width="4"/><path d="M48 92 H70 M46 108 H68 M44 122 H66 M130 92 H152 M132 108 H154 M134 122 H156 M64 40 Q100 26 136 40 M58 56 Q100 44 142 56" stroke="#2f55c9" stroke-width="7" fill="none"/>`},
+ coroa:{n:'Coroa',svg:`<path d="M60 62 L58 20 L80 40 L100 10 L120 40 L142 20 L140 62 Z" fill="#ffc83d" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="46" r="6" fill="#e0353b" stroke="${INK}" stroke-width="2"/><circle cx="76" cy="50" r="5" fill="#3fa8ff" stroke="${INK}" stroke-width="2"/><circle cx="124" cy="50" r="5" fill="#3fa8ff" stroke="${INK}" stroke-width="2"/>`}};
+const NECKS={
+ coleira:{n:'Coleira',svg:`<path d="M56 150 Q100 170 144 150" stroke="#e0353b" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="100" cy="166" r="9" fill="#ffc83d" stroke="${INK}" stroke-width="3"/>`},
+ cachecol:{n:'Cachecol',svg:`<path d="M54 146 Q100 176 146 146" stroke="#fff" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M112 160 L124 212 L104 214 L100 164 Z" fill="#e0353b" stroke="${INK}" stroke-width="4"/>`},
+ gravata:{n:'Gravata borboleta',svg:`<path d="M100 160 L74 146 L74 176 Z M100 160 L126 146 L126 176 Z" fill="#e0353b" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="160" r="7" fill="#b8262c" stroke="${INK}" stroke-width="3"/>`},
+ bandana:{n:'Bandana',svg:`<path d="M56 148 Q100 166 144 148 L100 196 Z" fill="#2f6fdf" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><circle cx="86" cy="164" r="3" fill="#fff"/><circle cx="104" cy="172" r="3" fill="#fff"/><circle cx="114" cy="160" r="3" fill="#fff"/><circle cx="98" cy="184" r="3" fill="#fff"/>`}};
+const st={cat:'preto',hat:'nada',neck:'coleira'};
+function catSVG(c,hat,neck,mini){
+  const C=CATS[c],o=`stroke="${INK}" stroke-width="4"`;
+  const tail=`<path d="M146 196 Q196 186 186 130" stroke="${INK}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M146 196 Q196 186 186 130" stroke="${C.fur}" stroke-width="12" fill="none" stroke-linecap="round"/>`;
+  const body=`<ellipse cx="100" cy="186" rx="52" ry="40" fill="${C.fur}" ${o}/>`+(C.belly?`<ellipse cx="100" cy="194" rx="26" ry="26" fill="${C.belly}"/>`:'')+`<ellipse cx="76" cy="222" rx="16" ry="9" fill="${C.fur}" ${o}/><ellipse cx="124" cy="222" rx="16" ry="9" fill="${C.fur}" ${o}/>`;
+  const ears=`<path d="M50 92 L52 26 L96 58 Z" fill="${C.fur}" ${o} stroke-linejoin="round"/><path d="M150 92 L148 26 L104 58 Z" fill="${C.fur}" ${o} stroke-linejoin="round"/><path d="M60 74 L61 42 L84 60 Z" fill="${C.ear}"/><path d="M140 74 L139 42 L116 60 Z" fill="${C.ear}"/>`;
+  const head=`<ellipse cx="100" cy="104" rx="60" ry="54" fill="${C.fur}" ${o}/>`+C.mark;
+  const eyes=`<ellipse cx="78" cy="102" rx="17" ry="19" fill="#fff" ${o}/><ellipse cx="122" cy="102" rx="17" ry="19" fill="#fff" ${o}/><circle cx="82" cy="106" r="10" fill="${INK}"/><circle cx="126" cy="106" r="10" fill="${INK}"/><circle cx="85" cy="102" r="3.5" fill="#fff"/><circle cx="129" cy="102" r="3.5" fill="#fff"/>`;
+  const face=`<path d="M95 126 L105 126 L100 132 Z" fill="#f08aa0"/><path d="M100 132 Q94 140 88 136 M100 132 Q106 140 112 136" stroke="${INK}" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M44 120 L20 116 M44 128 L22 132 M156 120 L180 116 M156 128 L178 132" stroke="${C.fur==='#16151d'?'#cfcde0':INK}" stroke-width="2.5" stroke-linecap="round"/>`;
+  const farao=hat==='farao';
+  return (mini?'':tail+body)+(farao?HATS.farao.svg:'')+ears+head+eyes+face+(mini?'':NECKS[neck].svg)+(farao?'':HATS[hat].svg);
+}
+function drawCat(){
+  let s=catSVG(st.cat,st.hat,st.neck,false);
+  if(st.hat==='farao'){ // faraó: pano atrás, faixa por cima da testa
+    s=s+`<path d="M52 64 Q56 18 100 16 Q144 18 148 64 Q100 52 52 64 Z" fill="#f2c335" stroke="${INK}" stroke-width="4"/><path d="M64 40 Q100 26 136 40 M58 56 Q100 44 142 56" stroke="#2f55c9" stroke-width="7" fill="none"/><path d="M100 16 L100 6" stroke="${INK}" stroke-width="4"/><circle cx="100" cy="6" r="6" fill="#3fa8ff" stroke="${INK}" stroke-width="3"/>`;
+  }
+  $('#catSvg').innerHTML=s;
+}
+const lines=['Tô chique?','Miau!','Agora sim!','Que estilo!','Miauuu!'];
+const catbox=$('#catbox');let li=0;
+function react(){catbox.classList.remove('hop');void catbox.offsetWidth;catbox.classList.add('hop');say(catbox,lines[li++%lines.length])}
+catbox.addEventListener('click',react);catbox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();react()}});
+function makeRow(id,data,key,thumb){
+  const row=$(id);
+  Object.entries(data).forEach(([k,v])=>{
+    const b=document.createElement('button');b.className='opt';b.setAttribute('aria-pressed',st[key]===k);
+    b.innerHTML=thumb(k,v)+`<span>${v.n}</span>`;
+    b.onclick=()=>{st[key]=k;[...row.children].forEach(x=>x.setAttribute('aria-pressed',x===b));drawCat();react()};
+    row.appendChild(b);
+  });
+}
+makeRow('#rowCat',CATS,'cat',(k,v)=>`<svg viewBox="40 20 120 140">${catSVG(k,'nada','coleira',true)}</svg>`);
+makeRow('#rowHat',HATS,'hat',(k,v)=>k==='nada'?`<svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="16" fill="none" stroke="#ffffff88" stroke-width="3"/><path d="M12 34 L34 12" stroke="#ffffff88" stroke-width="3"/></svg>`:`<svg viewBox="${k==='farao'?'36 0 128 134':'20 -10 160 90'}">${k==='farao'?HATS.farao.svg:HATS[k].svg}</svg>`);
+makeRow('#rowNeck',NECKS,'neck',(k,v)=>`<svg viewBox="44 136 112 82">${v.svg}</svg>`);
+drawCat();
+
+/* ---------- comparação de câmeras ---------- */
+const cmp=$('#cmp'),rng=cmp.querySelector('input');
+const setX=v=>cmp.style.setProperty('--x',v+'%');
+rng.addEventListener('input',()=>setX(rng.value));
+
+/* ---------- leque ---------- */
+const fan=$('#fan'),fanBtns=[...fan.children],fanImgs=fanBtns.map(b=>b.querySelector('img'));
+fanBtns.forEach((b,i)=>b.onclick=()=>openLb(fanImgs,i));
+if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>fan.classList.toggle('open',e.isIntersecting&&innerWidth<820)),{threshold:.6}).observe(fan)}
+})();
+</script>
+</body>
+</html>

@@ -69,7 +69,7 @@ img,video,svg{display:block;max-width:100%}
 @keyframes tw{50%{transform:scale(.4);opacity:.3}}
 .hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
 .hero h1{font-size:clamp(3rem,8.5vw,6.4rem);margin:0 0 18px}
-.hero h1 span{display:block;background:linear-gradient(#fff 15%,var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{display:block;text-shadow:none;filter:drop-shadow(0 5px 0 var(--ink));background:linear-gradient(#fff 15%,var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{font-size:1.2rem;max-width:30ch;margin:0 0 28px;color:#e6e3ff}
 .hero .cta{display:flex;flex-wrap:wrap;gap:14px}
 .icons{position:relative;height:440px}
@@ -135,6 +135,8 @@ img,video,svg{display:block;max-width:100%}
 .play span{width:92px;height:92px;border-radius:50%;background:var(--gold);border:4px solid var(--ink);box-shadow:0 6px 0 var(--ink);display:grid;place-items:center;font-size:36px;padding-left:6px;transition:transform .2s;color:var(--ink)}
 .play:hover span{transform:scale(1.1)}
 .player.p .play{display:none}
+.player .ytp,.player iframe{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:0;border-radius:4px;background:#000}
+.ytlink{text-align:center;margin:40px 0 0}.ytlink a{color:#fff;font-weight:900;background:#ff0033;border:3px solid var(--ink);border-radius:14px;padding:10px 18px;display:inline-block;box-shadow:0 5px 0 var(--ink);text-decoration:none}
 .cap{position:absolute;left:24px;bottom:-22px;background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:4px 14px;font-size:1.2rem;rotate:-3deg}
 @media(max-width:600px){.tape{width:80px;height:22px}.tape.l{left:-18px}.tape.r{right:-18px}}
 </style>
@@ -239,10 +241,11 @@ img,video,svg{display:block;max-width:100%}
 <div class="ghead"><img src="img/fall-icon.webp" alt="Ícone do Fall"><div><h2 class="d out">Fall</h2><span class="badge">Em breve na Google Play</span></div></div>
 <p class="lead">Caia, desvie e grite! Arraste o dedo para escapar de melancias, canecas e tudo que vem pelo caminho. Quanto mais fundo, mais rápido fica.</p>
 <ul class="chips"><li>👆 Arraste para desviar</li><li>🎥 Câmera de frente e de cima</li><li>📏 Recorde em metros</li><li>🦸 Macacões e personagens</li><li>👑 Acessórios de cabeça</li><li>🪙 Moedas para a loja</li></ul>
-<div class="player"><span class="tape l"></span><span class="tape r"></span>
-<video src="vid/fall-trailer.mp4" poster="img/fall-banner.webp" playsinline controls preload="none"></video>
-<button class="play" aria-label="Ver trailer do Fall"><span>▶</span></button>
-<span class="cap d">Gameplay</span></div>
+<div class="player yt" data-yt="QZEg28Zkflg"><span class="tape l"></span><span class="tape r"></span>
+<img class="ytp" src="img/fall-banner.webp" alt="Trailer do Fall">
+<button class="play" aria-label="Ver trailer do Fall no YouTube"><span>▶</span></button>
+<span class="cap d">Trailer</span></div>
+<p class="ytlink"><a href="https://www.youtube.com/@FDI-APPS" target="_blank" rel="noopener">▶ Veja mais vídeos no canal FDIAPPS no YouTube</a></p>
 
 <style>
 .fduo{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center;margin-top:90px}
@@ -295,7 +298,7 @@ footer a{color:#fff}
 <p>Cat Jumps e Fall estão em teste fechado. Logo vão estar disponíveis para todo mundo na Google Play.</p>
 <div class="duo"><a class="btn" href="#cat"><img src="img/cat-icon.webp" alt="">Cat Jumps</a><a class="btn" href="#fall"><img src="img/fall-icon.webp" alt="">Fall</a></div>
 </div></section>
-<footer><div class="w"><span>© 2026 FDIAPPS · Feito com 🐾 e 🪂</span><span>Contato: <a href="mailto:fdiappscontato@gmail.com">fdiappscontato@gmail.com</a></span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
+<footer><div class="w"><span>© 2026 FDIAPPS · Feito com 🐾 e 🪂</span><span>Contato: <a href="mailto:fdiappscontato@gmail.com">fdiappscontato@gmail.com</a> · <a href="https://www.youtube.com/@FDI-APPS" target="_blank" rel="noopener">YouTube</a></span><a href="#inicio">Voltar ao topo ↑</a></div></footer>
 
 <style>
 .lbx{position:fixed;inset:0;z-index:60;background:#120f30ee;display:none;align-items:center;justify-content:center;padding:60px 70px}
@@ -344,7 +347,16 @@ $$('.ic').forEach(ic=>{
 });
 
 /* ---------- trailers ---------- */
-$$('.player').forEach(p=>{
+$$('.player.yt').forEach(p=>{
+  p.querySelector('.play').addEventListener('click',()=>{
+    $$('video').forEach(o=>o.pause());
+    const f=document.createElement('iframe');
+    f.src=`https://www.youtube-nocookie.com/embed/${p.dataset.yt}?autoplay=1&rel=0&playsinline=1`;
+    f.title='Trailer do Fall';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
+    p.querySelector('.ytp').replaceWith(f);p.classList.add('p');
+  });
+});
+$$('.player:not(.yt)').forEach(p=>{
   const v=p.querySelector('video');
   p.querySelector('.play').addEventListener('click',()=>{p.classList.add('p');v.play().catch(()=>{})});
   v.addEventListener('play',()=>{p.classList.add('p');$$('video').forEach(o=>{if(o!==v)o.pause()})});

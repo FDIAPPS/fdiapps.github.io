@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FDIAPPS: jogos para Android</title>
-<meta name="claude:search" content="Site do estúdio FDIAPPS, de jogos e apps para Android. A página é uma queda: começa a 4.000 metros com um paraquedista em 3D e termina na rua. Dá para jogar versões curtas do Fall e do Cat Jumps, vestir os personagens, cumprir missões e conhecer o FDINGLIS, app para aprender inglês. Visual de céu que vira noite, cartoon 3D.">
-<meta name="description" content="Jogos e apps para Android da FDIAPPS. Jogue versões curtas de Fall e Cat Jumps direto no navegador e baixe os jogos na Google Play.">
+<meta name="claude:search" content="Site do estúdio FDIAPPS, de jogos e apps para Android. A página é uma queda: começa a 4.000 metros com um paraquedista em 3D e termina na rua. Dá para jogar versões curtas do Fall, do Cat Jumps e do Brasa Total, vestir os personagens, cumprir missões e conhecer o FDINGLIS, app para aprender inglês. Visual de céu que vira noite, cartoon 3D.">
+<meta name="description" content="Jogos e apps para Android da FDIAPPS. Jogue versões curtas de Fall, Cat Jumps e Brasa Total direto no navegador e baixe os jogos na Google Play.">
 <link rel="canonical" href="https://fdiapps.github.io/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="FDIAPPS"><meta property="og:url" content="https://fdiapps.github.io/">
-<meta property="og:title" content="Você pulou do avião sem paraquedas"><meta property="og:description" content="Jogue Fall e Cat Jumps direto no navegador.">
+<meta property="og:title" content="Você pulou do avião sem paraquedas"><meta property="og:description" content="Jogue Fall, Cat Jumps e Brasa Total direto no navegador.">
 <meta property="og:image" content="https://fdiapps.github.io/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a4fc4">
 <link rel="icon" type="image/webp" href="img/fall-icon.webp"><link rel="apple-touch-icon" href="img/touch.png">
@@ -24,7 +24,7 @@
   <a href="#inicio" class="logo">FDIAPPS</a>
   <output id="alt" aria-hidden="true">4.000 m</output>
   <div class="tools">
-    <button id="bmis" type="button"><svg viewBox="0 0 24 24"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4 5 5 0 0 1-3 2.6V18h4v3H7v-3h4v-3.400A5 5 0 0 1 8 12a4 4 0 0 1-4-4V5h3z"/></svg><span data-en="Missions">Missões</span> <b id="misn">0/5</b></button>
+    <button id="bmis" type="button"><svg viewBox="0 0 24 24"><path d="M7 3h10v2h3v3a4 4 0 0 1-4 4 5 5 0 0 1-3 2.6V18h4v3H7v-3h4v-3.400A5 5 0 0 1 8 12a4 4 0 0 1-4-4V5h3z"/></svg><span data-en="Missions">Missões</span> <b id="misn">0/6</b></button>
     <button id="bsom" type="button" aria-pressed="true" aria-label="Som"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 5V4L8 9z"/><path class="w" d="M16 8.500a5 5 0 0 1 0 7M18.500 6a8.500 8.500 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="m16.500 9.500 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <button id="blang" type="button" aria-label="Switch to English">EN</button>
   </div>
@@ -36,7 +36,7 @@
 <section id="inicio" class="hero wrap">
   <div class="txt">
     <h1 data-en="You jumped off the plane with no parachute.">Você pulou do avião sem paraquedas.</h1>
-    <p data-en="Scroll to fall all the way to the city. A cat is waiting for you on the rooftops.">Role para cair até a cidade. Tem um gato esperando você nos telhados.</p>
+    <p data-en="Scroll to fall all the way to the city. There is a cat waiting on the rooftops and a barbecue in danger in the backyard.">Role para cair até a cidade. Tem um gato esperando nos telhados e um churrasco em perigo no quintal.</p>
     <div class="acts"><button class="key or play-fall" type="button" data-en="Play right here">Jogar aqui mesmo</button><a class="key wh gplay" href="https://play.google.com/store/apps/details?id=com.fall.jogo&amp;referrer=utm_source%3Dsite" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path fill="#00a0ff" d="M3.600 2.300v19.400L13 12z"/><path fill="#00d76f" d="M3.600 2.300 13 12l3.100-3.100z"/><path fill="#ffce00" d="m16.100 8.900 4.600 2.600c.5.300.5.700 0 1l-4.600 2.600L13 12z"/><path fill="#ff3a44" d="M13 12 3.600 21.700l12.500-6.600z"/></svg><span data-en="Get Fall on Google Play">Baixar o Fall na Google Play</span></a></div>
   </div>
   <button class="dock" data-s=".31" type="button" aria-label="Paraquedista. Clique para ele gritar"></button>
@@ -102,6 +102,43 @@
   </div>
 </section>
 
+<section id="brasa">
+  <div class="telhas" aria-hidden="true"></div>
+  <div class="wrap bhead">
+    <div class="txt">
+      <h2>Brasa Total</h2>
+      <p class="big" data-en="Only the barbecue uncle can save Sunday!">Só o tio do churrasco pode salvar o domingo!</p>
+      <p data-en="The vegetables are in revolt: furious tomatoes, weeping onions and exploding peppers. Uncle attacks on his own. You choose the upgrades, unleash the skills at the right time and see how far you can go.">Os vegetais se revoltaram: tomates furiosos, cebolas choronas e pimentas explosivas. O tio ataca sozinho. Você escolhe as melhorias, solta as habilidades na hora certa e vê até onde aguenta.</p>
+      <p class="soon" data-en="Coming soon to Google Play">Em breve na Google Play</p>
+    </div>
+    <div class="trupe"><img class="t1" src="img/brasa/ad_tomate.webp" alt="" loading="lazy"><img class="t2" src="img/brasa/ad_cebola.webp" alt="" loading="lazy"><button id="btio" type="button" aria-label="Tio do churrasco"><span class="fala"></span><img src="img/brasa/ad_tio.webp" alt="" loading="lazy"></button><img class="t3" src="img/brasa/ad_cachorro.webp" alt="" loading="lazy"><img class="t4" src="img/brasa/ad_pimenta.webp" alt="" loading="lazy"></div>
+  </div>
+  <div id="bstage">
+    <canvas id="bg" tabindex="0" aria-label="Minijogo Brasa Total. O tio ataca sozinho. Espaço solta a chuva de brasa."></canvas>
+    <div class="bhud" hidden><div class="bwave"><img src="img/brasa/lanche.webp" alt=""><b id="bw">1</b></div><div class="binf"><span id="bmap"></span><span id="bleft"></span></div><div id="bboss" hidden><span data-en="Angry Watermelon">Melancia Brava</span><i><i></i></i></div></div>
+    <div class="blife" hidden><svg viewBox="0 0 24 24"><path fill="#ff4a3d" d="M12 21S3 14.500 3 8.500A5 5 0 0 1 12 5.500a5 5 0 0 1 9 3C21 14.500 12 21 12 21z"/></svg><i><i></i></i><b id="bhp">100</b></div>
+    <button id="bskill" type="button" hidden><canvas width="120" height="120"></canvas><span data-en="Ember rain">Chuva de brasa</span></button>
+    <div id="bstart" class="panel"><h3 data-en="Sunday is in danger">O domingo está em perigo</h3><p data-en="Hold off the horde and take down the Angry Watermelon on wave 5.">Segure a horda e derrube a Melancia Brava na onda 5.</p><div class="acts"><button class="key or" id="bgo" type="button" data-en="Light the grill">Acender a churrasqueira</button></div></div>
+    <div id="bpick" class="panel" hidden><h3></h3><p data-en="Choose an upgrade">Escolha uma melhoria</p><div class="ups"></div></div>
+    <div id="bover" class="panel" hidden><h3></h3><p></p><div class="acts"><button class="key or" id="bagain" type="button" data-en="Light it again">Acender de novo</button><button class="key wh share" data-g="brasa" type="button" data-en="Challenge a friend">Desafiar um amigo</button></div></div>
+  </div>
+  <div class="wrap">
+    <h3 data-en="Who runs the grill?">Quem comanda a churrasqueira?</h3>
+    <div id="tios" role="group" aria-label="Personagens"></div>
+    <div class="reel land tall" tabindex="0" aria-label="Imagens do Brasa Total">
+      <button class="sh ban" type="button"><img src="img/brasa/banner.webp" alt="Brasa Total" loading="lazy"></button>
+      <button class="sh p" type="button"><img src="img/brasa/p1.webp" alt="Brasa Total: defenda o churrasco" loading="lazy"></button>
+      <button class="sh p" type="button"><img src="img/brasa/p2.webp" alt="Brasa Total: vegetais mutantes" loading="lazy"></button>
+      <button class="sh p" type="button"><img src="img/brasa/p3.webp" alt="Brasa Total: chuva de peixe" loading="lazy"></button>
+      <button class="sh p" type="button"><img src="img/brasa/p4.webp" alt="Brasa Total: derrube os chefes" loading="lazy"></button>
+      <button class="sh p" type="button"><img src="img/brasa/p5.webp" alt="Brasa Total: melhore as armas" loading="lazy"></button>
+      <button class="sh p" type="button"><img src="img/brasa/p6.webp" alt="Brasa Total: monte o lanchão" loading="lazy"></button>
+      <button class="sh p" type="button"><img src="img/brasa/p7.webp" alt="Brasa Total: até na praia" loading="lazy"></button>
+      <button class="sh p" type="button"><img src="img/brasa/p8.webp" alt="Brasa Total: vista o seu tio" loading="lazy"></button>
+    </div>
+  </div>
+</section>
+
 <section id="fdinglis">
   <div class="awn" aria-hidden="true"></div>
   <div class="wrap duo">
@@ -134,7 +171,7 @@
   <div id="fover" class="panel" hidden><h3></h3><p></p><div class="acts"><button class="key or" id="fagain" type="button" data-en="Fall again">Cair de novo</button><button class="key wh share" data-g="fall" type="button" data-en="Challenge a friend">Desafiar um amigo</button></div><a class="more" href="https://play.google.com/store/apps/details?id=com.fall.jogo&amp;referrer=utm_source%3Dsite" target="_blank" rel="noopener" data-en="The full game is on Google Play">O jogo completo está na Google Play</a></div>
 </div>
 
-<dialog id="mis"><form method="dialog"><h2 data-en="Missions">Missões</h2><p data-en="Complete all five to unlock the gold suit.">Complete as cinco para liberar o macacão de ouro.</p><ul></ul><button class="key or" data-en="Close">Fechar</button></form></dialog>
+<dialog id="mis"><form method="dialog"><h2 data-en="Missions">Missões</h2><p data-en="Complete all six to unlock the gold suit.">Complete as seis para liberar o macacão de ouro.</p><ul></ul><button class="key or" data-en="Close">Fechar</button></form></dialog>
 <dialog id="lb"><button class="cl" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button><button class="pv" type="button" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="in"></div><button class="nx" type="button" aria-label="Próxima"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></dialog>
 </body>
 </html>
